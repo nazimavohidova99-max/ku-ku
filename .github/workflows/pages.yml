@@ -15,7 +15,7 @@ jobs:
       url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: cat site.part* > /tmp/site.zip && mkdir _site && unzip -q /tmp/site.zip -d _site && test -f _site/index.html
+      - run: cat site.part* > /tmp/site.zip && mkdir _site && unzip -q /tmp/site.zip -d _site && test -f _site/index.html && rm -rf _site/assets && unzip -qo app.zip -d _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
